@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>編織靈感屋｜尋找你的命定粗毛線</title>
+    <style>
+        /* 全域變數：取自照片中 8 種毛線球的真實色系 */
+        :root {
+            --bg-cream: #FAF6F0;
+            --card-bg: #FFFFFF;
+            --text-main: #4A403A;
+            --text-muted: #8C7E75;
+            --border-soft: #E8DFD5;
+
+            /* 8 款毛線色票 */
+            --yarn-purple: #8A4F9E;   /* 薰衣草紫 */
+            --yarn-red: #B22222;      /* 暖陽酒紅 */
+            --yarn-pink: #E64C66;     /* 莓果玫瑰 */
+            --yarn-blue: #6D8291;     /* 莫蘭迪霧藍 */
+            --yarn-yellow: #F9EFAF;   /* 奶油檸檬 */
+            --yarn-brown: #756867;    /* 栗子棕灰 */
+            --yarn-oat: #E8D8C8;      /* 燕麥米杏 */
+            --yarn-white: #F7F7F7;    /* 雲朵純白 */
+
+            --primary-accent: #E64C66;
+            --primary-hover: #D03B54;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --shadow-soft: 0 12px 32px rgba(74, 64, 58, 0.08);
+            --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* 基礎重置與字體 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(var(--border-soft) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px 60px;
+        }
+
+        /* 頂部標題與色球裝飾 */
+        header {
+            text-align: center;
+            max-width: 680px;
+            margin-bottom: 24px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .yarn-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            box-shadow: inset -2px -2px 4px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+        .dot:hover {
+            transform: translateY(-4px) scale(1.2);
+        }
+
+        header h1 {
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            color: var(--text-main);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* 主容器卡片 */
+        .app-container {
+            width: 100%;
+            max-width: 680px;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            padding: clamp(24px, 5vw, 40px);
+            border: 1px solid var(--border-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 畫面切換動畫 */
+        .screen {
+            display: none;
+            animation: fadeInUp 0.45s ease forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* 首頁歡迎區塊 */
+        .welcome-box {
+            text-align: center;
+            padding: 16px 0;
+        }
+
+        .hero-yarn-wrap {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 24px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-yarn-wrap svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 15px rgba(74, 64, 58, 0.12));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .welcome-box h2 {
+            font-size: 1.45rem;
+            margin-bottom: 12px;
+        }
+
+        .welcome-box p {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 進度條 */
+        .progress-container {
+            margin-bottom: 28px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: var(--bg-cream);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--yarn-pink), var(--yarn-purple));
+            width: 33.3%;
+            border-radius: 99px;
+            transition: width 0.4s ease;
+        }
+
+        /* 題目與選項 */
+        .question-title {
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 24px;
+            color: var(--text-main);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .option-card {
+            background: var(--bg-cream);
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            padding: 18px 16px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: left;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .option-card:hover {
+            background: #FFFFFF;
+            border-color: var(--yarn-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(230, 76, 102, 0.12);
+        }
+
+        .option-card:active {
+            transform: scale(0.98);
+        }
+
+        .option-icon {
+            font-size: 1.8rem;
+            width: 46px;
+            height: 46px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .option-text strong {
+            display: block;
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .option-text span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* 按鈕樣式 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 99px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--yarn-pink), #F06D82);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px rgba(230, 76, 102, 0.28);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(230, 76, 102, 0.35);
+        }
+
+        .btn-secondary {
+            background: var(--bg-cream);
+            color: var(--text-main);
+            border: 1px solid var(--border-soft);
+        }
+
+        .btn-secondary:hover {
+            background: #EAE0D5;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        /* 結果頁面 */
+        .result-card {
+            text-align: center;
+        }
+
+        .result-badge {
+            display: inline-block;
+            background: var(--bg-cream);
+            color: var(--yarn-pink);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 99px;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .result-yarn-display {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .result-yarn-display svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 12px 18px rgba(0,0,0,0.14));
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .result-name {
+            font-size: 1.65rem;
+            margin-bottom: 8px;
+        }
+
+        .result-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            font-size: 0.82rem;
+            padding: 4px 12px;
+            border-radius: 99px;
+            background: var(--bg-cream);
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .result-desc {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            max-width: 500px;
+            margin: 0 auto 24px;
+            background: #FCF9F5;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: 1px dashed var(--border-soft);
+        }
+
+        /* 聯繫表單區塊 */
+        .form-divider {
+            height: 1px;
+            background: var(--border-soft);
+            margin: 32px 0 24px;
+            position: relative;
+        }
+
+        .form-divider span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--card-bg);
+            padding: 0 14px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .contact-form {
+            text-align: left;
+            background: var(--bg-cream);
+            padding: 24px;
+            border-radius: var(--radius-md);
+        }
+
+        .contact-form h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .contact-form .form-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .form-group label .req {
+            color: var(--yarn-pink);
+            margin-left: 2px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: #FFFFFF;
+            color: var(--text-main);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--yarn-pink);
+            box-shadow: 0 0 0 3px rgba(230, 76, 102, 0.15);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* 錯誤提示訊息 */
+        .error-text {
+            color: var(--yarn-red);
+            font-size: 0.82rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        /* 表單送出成功訊息箱 */
+        .success-box {
+            display: none;
+            text-align: center;
+            padding: 28px 16px;
+            background: #F4F9F4;
+            border: 1.5px solid #C8E1C8;
+            border-radius: var(--radius-md);
+            margin-top: 20px;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .success-box .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .success-box h4 {
+            color: #2E6B3E;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .success-box p {
+            color: #4A6B53;
+            font-size: 0.92rem;
+        }
+
+        /* 頁尾 */
+        footer {
+            margin-top: 28px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* 動畫關鍵影格 */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* 響應式調整 */
+        @media (max-width: 540px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-actions {
+                flex-direction: column-reverse;
+                gap: 10px;
+            }
+            .nav-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- 對應照片中的 8 種毛線球色點裝飾 -->
+        <div class="yarn-dots" aria-hidden="true">
+            <span class="dot" style="background: var(--yarn-purple);" title="薰衣草紫"></span>
+            <span class="dot" style="background: var(--yarn-red);" title="暖陽酒紅"></span>
+            <span class="dot" style="background: var(--yarn-pink);" title="莓果玫瑰"></span>
+            <span class="dot" style="background: var(--yarn-blue);" title="莫蘭迪霧藍"></span>
+            <span class="dot" style="background: var(--yarn-yellow);" title="奶油檸檬"></span>
+            <span class="dot" style="background: var(--yarn-brown);" title="栗子棕灰"></span>
+            <span class="dot" style="background: var(--yarn-oat);" title="燕麥米杏"></span>
+            <span class="dot" style="background: var(--yarn-white); border: 1px solid #ddd;" title="雲朵純白"></span>
+        </div>
+        <h1>🧶 編織靈感屋</h1>
+        <p>只需 3 個小問題，幫你從 8 款超柔軟粗毛線中挑選出「命定色號」</p>
+    </header>
+
+    <main class="app-container">
+        
+        <!-- 畫面 1：歡迎頁 -->
+        <section id="screen-welcome" class="screen active">
+            <div class="welcome-box">
+                <div class="hero-yarn-wrap" id="hero-yarn-svg">
+                    <!-- JS 會動態注入 SVG 毛線球 -->
+                </div>
+                <h2>今天想用毛線創造什麼溫度呢？</h2>
+                <p>我們精選了手感厚實、親膚保暖的粗毛線系列，無論你是編織新手還是手作達人，快來玩個小測驗找出最適合你的線材吧！</p>
+                <button class="btn btn-primary" onclick="startGame()">
+                    開始配對測驗 ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- 畫面 2：問答互動頁 -->
+        <section id="screen-quiz" class="screen">
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span id="progress-step">問題 1 / 3</span>
+                    <span id="progress-percent">33%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <h2 class="question-title" id="question-title">題目載入中...</h2>
+            
+            <div class="options-grid" id="options-grid">
+                <!-- 選項由 JS 動態產生 -->
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()">← 上一題</button>
+                <button class="btn btn-secondary" onclick="restartGame()">重新開始</button>
+            </div>
+        </section>
+
+        <!-- 畫面 3：測驗結果與聯繫表單 -->
+        <section id="screen-result" class="screen">
+            <div class="result-card">
+                <span class="result-badge">🎉 專屬推薦結果</span>
+                <div class="result-yarn-display" id="result-yarn-svg">
+                    <!-- 動態顯示推薦顏色的毛線球 SVG -->
+                </div>
+                <h2 class="result-name" id="result-name">線材名稱</h2>
+                <div class="result-tags" id="result-tags">
+                    <!-- 動態標籤 -->
+                </div>
+                <p class="result-desc" id="result-desc">推薦說明</p>
+
+                <button class="btn btn-secondary" onclick="restartGame()">↺ 再測一次</button>
+            </div>
+
+            <div class="form-divider">
+                <span>索取色卡 / 專人報價</span>
+            </div>
+
+            <!-- 聯繫表單 -->
+            <form id="contact-form" class="contact-form" onsubmit="handleFormSubmit(event)" novalidate>
+                <h3>留下您的聯繫方式 💌</h3>
+                <p class="form-sub">我們已自動幫您備註推薦色號，送出後將由專人與您聯繫提供優惠與樣品資訊。</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="user-name">您的稱呼<span class="req">*</span></label>
+                        <input type="text" id="user-name" class="form-control" placeholder="例如：林小姐">
+                        <div class="error-text" id="err-name">請輸入您的稱呼</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-contact">聯絡電話或 LINE ID<span class="req">*</span></label>
+                        <input type="text" id="user-contact" class="form-control" placeholder="方便聯繫的電話或 LINE">
+                        <div class="error-text" id="err-contact">請留下電話或 LINE ID</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-email">電子信箱 Email（選填）</label>
+                    <input type="email" id="user-email" class="form-control" placeholder="example@mail.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="selected-yarn">想諮詢的線材色號</label>
+                    <input type="text" id="selected-yarn" class="form-control" readonly style="background: #F4EFE9; font-weight: 600;">
+                </div>
+
+                <div class="form-group">
+                    <label for="user-note">預計用量或其他需求（選填）</label>
+                    <textarea id="user-note" class="form-control" placeholder="例如：想織一條圍巾，大約需要幾球呢？想看看其他顏色實拍..."></textarea>
+                </div>
+                <button type="submit" id="submit-btn" class="btn btn-primary btn-block">送出諮詢表單</button>
+                <div class="error-text" id="err-submit" style="text-align: center; margin-top: 10px;"></div>
+            </form>
+
+            <!-- 表單送出成功回饋 -->
+            <div id="success-box" class="success-box">
+                <div class="icon">🌷</div>
+                <h4>感謝您的聯繫！</h4>
+                <p id="success-message">我們已收到您的諮詢，將盡快為您提供詳細資訊。</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 編織靈感屋｜手作粗毛線專門店</p>
+    </footer>
+
+    <script>
+        /* =========================================================
+         * 1. 資料定義：取自您照片中的 8 款粗毛線球
+         * ========================================================= */
+        const yarnCatalog = {
+            purple: {
+                id: 'purple',
+                name: '薰衣草紫｜特粗柔棉毛線',
+                color: '#8A4F9E',
+                highlight: '#B07CC2',
+                shadow: '#613270',
+                tags: ['#神秘優雅', '#高顯色', '#不刺膚'],
+                desc: '充滿浪漫氣息的薰衣草紫，織出來的圍巾或帽子在人群中非常亮眼！非常適合想展現獨特個性與藝術氣質的你。'
+            },
+            red: {
+                id: 'red',
+                name: '暖陽酒紅｜特粗柔棉毛線',
+                color: '#B22222',
+                highlight: '#DC4C4C',
+                shadow: '#7A1212',
+                tags: ['#節慶首選', '#極致顯白', '#溫暖厚實'],
+                desc: '經典不敗的暖陽酒紅色，不僅超級顯白，更是冬天送禮、聖誕節慶的最佳選擇。厚實的織紋能鎖住滿滿溫暖。'
+            },
+            pink: {
+                id: 'pink',
+                name: '莓果玫瑰｜特粗柔棉毛線',
+                color: '#E64C66',
+                highlight: '#F78195',
+                shadow: '#B32B42',
+                tags: ['#甜美活潑', '#人氣熱銷', '#減齡色系'],
+                desc: '像熟透莓果般的迷人粉色，帶著恰到好處的俏皮與溫柔。無論是編織毛帽、圍脖或包包，都能瞬間點亮整套穿搭！'
+            },
+            blue: {
+                id: 'blue',
+                name: '莫蘭迪霧藍｜特粗柔棉毛線',
+                color: '#6D8291',
+                highlight: '#9BB0BF',
+                shadow: '#485863',
+                tags: ['#知性耐看', '#男女皆宜', '#沉靜放鬆'],
+                desc: '帶有灰調的高級霧藍色，散發著寧靜與知性的氣質。非常百搭耐髒，也很適合織成情侶圍巾或送給另一半的禮物。'
+            },
+            yellow: {
+                id: 'yellow',
+                name: '奶油檸檬｜特粗柔棉毛線',
+                color: '#F5E48E',
+                highlight: '#FFF6C2',
+                shadow: '#CBB85F',
+                tags: ['#軟萌治癒', '#寶寶親膚', '#居家好物'],
+                desc: '宛如融化奶油般的溫柔淺黃，光看著就讓人心情變好！極度柔軟不扎膚，特別適合編織嬰兒毯、抱枕或居家拖鞋。'
+            },
+            brown: {
+                id: 'brown',
+                name: '栗子棕灰｜特粗柔棉毛線',
+                color: '#756867',
+                highlight: '#9C8E8D',
+                shadow: '#4D4342',
+                tags: ['#復古質感', '#耐髒實用', '#大地色系'],
+                desc: '低調內斂的大地棕灰色，帶有日系手作的溫潤質感。很適合編織托特包、杯墊或冬季保暖的厚實外套配件。'
+            },
+            oat: {
+                id: 'oat',
+                name: '燕麥米杏｜特粗柔棉毛線',
+                color: '#E8D8C8',
+                highlight: '#F7EFE6',
+                shadow: '#BCA997',
+                tags: ['#溫柔天花板', '#百搭必備', '#新手推薦'],
+                desc: '我們家賣得最好的萬能色號！溫柔的燕麥米杏色跟任何衣服都能完美搭配，強烈推薦給剛入門的編織新手。'
+            },
+            white: {
+                id: 'white',
+                name: '雲朵純白｜特粗柔棉毛線',
+                color: '#F2F2F2',
+                highlight: '#FFFFFF',
+                shadow: '#CCCCCC',
+                tags: ['#純淨輕盈', '#北歐簡約', '#蓬鬆柔軟'],
+                desc: '像雲朵一樣蓬鬆純淨的白色，織出來的粗針紋路特別立體明顯，非常適合用來打造北歐風的手指編織抱枕或披肩。'
+            }
+        };
+
+        /* =========================================================
+         * 2. 互動題庫：每題答案會為不同色系加分
+         * ========================================================= */
+        const questions = [
+            {
+                title: '1. 今天你的心情，比較像哪一種風景？',
+                options: [
+                    { icon: '☕', title: '午後咖啡廳', desc: '想安靜放鬆、享受溫暖時光', scores: { oat: 3, brown: 2, yellow: 1 } },
+                    { icon: '🍓', title: '甜點派對', desc: '充滿活力、喜歡甜美亮眼的顏色', scores: { pink: 3, red: 2, yellow: 1 } },
+                    { icon: '🌧️', title: '雨後窗邊', desc: '沉靜思考、偏好低調有質感', scores: { blue: 3, white: 2, brown: 1 } },
+                    { icon: '🔮', title: '星空與花海', desc: '富有想像力、喜歡獨特浪漫感', scores: { purple: 3, pink: 1, blue: 1 } }
+                ]
+            },
+            {
+                title: '2. 你打算用這球毛線完成什麼作品？',
+                options: [
+                    { icon: '🧣', title: '保暖圍巾 / 毛帽', desc: '希望戴起來顯白又時尚', scores: { red: 2, pink: 2, oat: 2, blue: 1 } },
+                    { icon: '🛋️', title: '抱枕 / 居家小物', desc: '讓家裡看起來更溫馨療癒', scores: { white: 3, yellow: 3, oat: 1 } },
+                    { icon: '👜', title: '手工編織包', desc: '實用、耐看又不容易弄髒', scores: { brown: 3, blue: 2, purple: 1 } },
+                    { icon: '🎁', title: '送給重要的人', desc: '想傳達滿滿的心意與驚喜', scores: { red: 3, purple: 2, oat: 1 } }
+                ]
+            },
+            {
+                title: '3. 你平常的穿衣或居家風格偏愛？',
+                options: [
+                    { icon: '🤍', title: '簡約日系 / 韓系', desc: '乾淨清爽、溫柔好搭配', scores: { oat: 3, white: 2, blue: 1 } },
+                    { icon: '✨', title: '搶眼焦點系', desc: '不怕撞色，喜歡成為亮點', scores: { purple: 3, pink: 2, red: 2 } },
+                    { icon: '🌿', title: '復古大地風', desc: '沉穩耐看、越看越有味道', scores: { brown: 3, oat: 2, yellow: 1 } },
+                    { icon: '🧸', title: '軟萌可愛風', desc: '毛茸茸、療癒感滿分', scores: { yellow: 3, pink: 2, white: 2 } }
+                ]
+            }
+        ];
+
+        /* =========================================================
+         * 3. 遊戲狀態管理
+         * ========================================================= */
+        let currentStep = 0;
+        let userAnswers = [];
+
+        // 動態繪製 SVG 毛線球，無須依賴外部圖片
+        function createYarnSVG(color, highlight, shadow) {
+            return `
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="grad-${color.replace('#','')}" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="${highlight}" />
+                        <stop offset="65%" stop-color="${color}" />
+                        <stop offset="100%" stop-color="${shadow}" />
+                    </radialGradient>
+                </defs>
+                <!-- 毛線球本體 -->
+                <circle cx="60" cy="60" r="48" fill="url(#grad-${color.replace('#','')})" />
+                <!-- 編織纏繞線條 -->
+                <g fill="none" stroke="${shadow}" stroke-width="5" stroke-linecap="round" opacity="0.35">
+                    <path d="M 22 48 C 40 25, 85 28, 102 52" />
+                    <path d="M 16 64 C 42 42, 82 48, 104 72" />
+                    <path d="M 26 84 C 50 68, 75 72, 92 88" />
+                    <path d="M 48 16 C 32 45, 36 82, 54 106" />
+                    <path d="M 68 14 C 56 42, 60 80, 74 105" />
+                    <path d="M 88 26 C 78 52, 80 78, 86 96" />
+                </g>
+                <!-- 高光線條增加立體感 -->
+                <g fill="none" stroke="${highlight}" stroke-width="3.5" stroke-linecap="round" opacity="0.55">
+                    <path d="M 25 45 C 42 22, 80 25, 96 46" />
+                    <path d="M 44 19 C 30 42, 33 74, 46 95" />
+                </g>
+                <!-- 可愛小線尾 -->
+                <path d="M 92 94 C 102 104, 110 100, 112 108" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" />
+            </svg>`;
+        }
+
+        // 頁面初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            // 首頁放一顆溫柔的莓果玫瑰毛線球
+            const hero = yarnCatalog.pink;
+            document.getElementById('hero-yarn-svg').innerHTML = createYarnSVG(hero.color, hero.highlight, hero.shadow);
+        });
+
+        // 切換畫面共用函式
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 開始遊戲
+        function startGame() {
+            currentStep = 0;
+            userAnswers = [];
+            // 重設表單與成功提示
+            document.getElementById('contact-form').style.display = 'block';
+            document.getElementById('success-box').style.display = 'none';
+            document.getElementById('contact-form').reset();
+            hideAllErrors();
+
+            renderQuestion();
+            showScreen('screen-quiz');
+        }
+
+        // 重新開始
+        function restartGame() {
+            showScreen('screen-welcome');
+        }
+
+        // 渲染當前題目
+        function renderQuestion() {
+            const q = questions[currentStep];
+            const total = questions.length;
+            const percent = Math.round(((currentStep + 1) / total) * 100);
+
+            document.getElementById('progress-step').textContent = `問題 ${currentStep + 1} / ${total}`;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+            document.getElementById('progress-fill').style.width = `${percent}%`;
+            document.getElementById('question-title').textContent = q.title;
+            document.getElementById('btn-prev').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const card = document.createElement('div');
+                card.className = 'option-card';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.innerHTML = `
+                    <div class="option-icon">${opt.icon}</div>
+                    <div class="option-text">
+                        <strong>${opt.title}</strong>
+                        <span>${opt.desc}</span>
+                    </div>
+                `;
+                card.addEventListener('click', () => selectOption(idx));
+                grid.appendChild(card);
+            });
+        }
+
+        // 選擇答案
+        function selectOption(optionIndex) {
+            userAnswers[currentStep] = optionIndex;
+
+            if (currentStep < questions.length - 1) {
+                currentStep++;
+                renderQuestion();
+            } else {
+                calculateResult();
+            }
+        }
+
+        // 上一題
+        function prevQuestion() {
+            if (currentStep > 0) {
+                currentStep--;
+                renderQuestion();
+            }
+        }
+
+        // 計算最高分線材
+        function calculateResult() {
+            const totalScores = {};
+            Object.keys(yarnCatalog).forEach(key => totalScores[key] = 0);
+
+            userAnswers.forEach((ansIdx, qIdx) => {
+                const scoreMap = questions[qIdx].options[ansIdx].scores;
+                Object.entries(scoreMap).forEach(([yarnKey, points]) => {
+                    totalScores[yarnKey] += points;
+                });
+            });
+
+            // 找出最高分
+            let bestYarnKey = 'oat';
+            let maxScore = -1;
+            Object.entries(totalScores).forEach(([yarnKey, score]) => {
+                if (score > maxScore) {
+                    maxScore = score;
+                    bestYarnKey = yarnKey;
+                }
+            });
+
+            const result = yarnCatalog[bestYarnKey];
+
+            // 填入結果畫面
+            document.getElementById('result-yarn-svg').innerHTML = createYarnSVG(result.color, result.highlight, result.shadow);
+            document.getElementById('result-name').textContent = result.name;
+            document.getElementById('result-desc').textContent = result.desc;
+            
+            const tagsContainer = document.getElementById('result-tags');
+            tagsContainer.innerHTML = result.tags.map(t => `<span class="tag">${t}</span>`).join('');
+
+            // 自動將結果帶入表單
+            document.getElementById('selected-yarn').value = result.name;
+
+            showScreen('screen-result');
+        }
+
+        /* =========================================================
+         * 4. 表單驗證與送出處理（串接 Google 試算表 GAS）
+         * ========================================================= */
+        // 已填入您部署完成的 Google Apps Script 網頁應用程式網址
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxU2qSIfNwVmJIPa3Ren9_yK1golm89Zs_uzaIBi9nKGybkKtXI1BTfPxxHxWtKPWcJSQ/exec';
+
+        function hideAllErrors() {
+            document.querySelectorAll('.error-text').forEach(el => el.style.display = 'none');
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            hideAllErrors();
+
+            const name = document.getElementById('user-name').value.trim();
+            const contact = document.getElementById('user-contact').value.trim();
+            const email = document.getElementById('user-email').value.trim();
+            const yarn = document.getElementById('selected-yarn').value;
+            const note = document.getElementById('user-note').value.trim();
+
+            let isValid = true;
+            if (!name) {
+                document.getElementById('err-name').style.display = 'block';
+                isValid = false;
+            }
+            if (!contact) {
+                document.getElementById('err-contact').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            const submitBtn = document.getElementById('submit-btn');
+            const errSubmit = document.getElementById('err-submit');
+            const originalBtnText = submitBtn.textContent;
+
+            // 鎖定按鈕避免重複送出
+            submitBtn.disabled = true;
+            submitBtn.textContent = '資料傳送中...';
+
+            const payload = {
+                name: name,
+                contact: contact,
+                email: email,
+                yarn: yarn,
+                note: note
+            };
+
+            try {
+                /**
+                 * 避開 CORS 錯誤的關鍵：
+                 * 將 Content-Type 設為 text/plain;charset=utf-8，
+                 * 讓瀏覽器視為 Simple Request，不發送 Preflight (OPTIONS) 請求。
+                 */
+                const response = await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    document.getElementById('contact-form').style.display = 'none';
+                    const successBox = document.getElementById('success-box');
+                    document.getElementById('success-message').innerHTML = 
+                        `親愛的 <strong>${name}</strong> 您好！<br>我們已收到您對「<strong>${yarn}</strong>」的諮詢，將盡快透過 <strong>${contact}</strong> 與您聯繫。`;
+                    successBox.style.display = 'block';
+                } else {
+                    throw new Error(result.message || '寫入失敗');
+                }
+            } catch (err) {
+                errSubmit.textContent = '送出時發生錯誤，請稍後再試或檢查網路連線。';
+                errSubmit.style.display = 'block';
+                console.error('GAS Submit Error:', err);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }
+        }
+    </script>
+</body>
+</html>
